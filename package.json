@@ -1,0 +1,27 @@
+{
+  "name": "rekapin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxi typecheck",
+    "test": "vitest run",
+    "db:init": "node scripts/init-tidb.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "nuxt": "^4.7.0",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.1",
+    "vue-tsc": "^3.0.4"
+  },
+  "dependencies": {
+    "mysql2": "^3.24.6"
+  }
+}

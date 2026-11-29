@@ -1,0 +1,29 @@
+# Nuxt / Nitro build output
+.nuxt/
+.output/
+.data/
+.nitro/
+dist/
+.cache/
+
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Test output
+coverage/
