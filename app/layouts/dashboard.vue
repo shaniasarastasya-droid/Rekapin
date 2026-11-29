@@ -16,28 +16,29 @@ interface NavTab {
   id: string
   icon: string
   label: string
+  shortLabel: string
   badge?: number
 }
 
 const tabs = computed<NavTab[]>(() =>
   isMagang.value
     ? [
-        { id: 'workspace-top', icon: '📋', label: 'Hari Ini' },
-        { id: 'jadwal-magang', icon: '🗓️', label: 'Jadwal & Laporan' },
-        { id: 'penilaian-kinerja', icon: '⭐', label: 'Penilaian' },
-        { id: 'riwayat', icon: '📚', label: 'Logbook & Progres' },
-        { id: 'absensi-izin', icon: '⏰', label: 'Absensi & Izin' },
-        { id: 'dokumen', icon: '📂', label: 'Dokumen & SOP' },
-        { id: 'notifikasi', icon: '📥', label: 'Inbox', badge: unreadCountForIntern.value },
+        { id: 'workspace-top', icon: '📋', label: 'Hari Ini', shortLabel: 'Hari Ini' },
+        { id: 'jadwal-magang', icon: '🗓️', label: 'Jadwal & Laporan', shortLabel: 'Jadwal' },
+        { id: 'penilaian-kinerja', icon: '⭐', label: 'Penilaian', shortLabel: 'Nilai' },
+        { id: 'riwayat', icon: '📚', label: 'Logbook & Progres', shortLabel: 'Logbook' },
+        { id: 'absensi-izin', icon: '⏰', label: 'Absensi & Izin', shortLabel: 'Izin' },
+        { id: 'dokumen', icon: '📂', label: 'Dokumen & SOP', shortLabel: 'SOP' },
+        { id: 'notifikasi', icon: '📥', label: 'Inbox', shortLabel: 'Inbox', badge: unreadCountForIntern.value },
       ]
     : [
-        { id: 'review-log', icon: '🔍', label: 'Review Log', badge: revisionCount.value + reviewCount.value },
-        { id: 'persetujuan-izin', icon: '📝', label: 'Persetujuan Izin', badge: pendingLeaves.value.length },
-        { id: 'jadwal-magang', icon: '🗓️', label: 'Jadwal & Laporan' },
-        { id: 'penilaian-kinerja', icon: '⭐', label: 'Penilaian' },
-        { id: 'kelola-dokumen', icon: '📂', label: 'Dokumen & SOP' },
-        { id: 'panduan-harian', icon: '📝', label: 'Panduan' },
-        { id: 'kirim-notifikasi', icon: '📨', label: 'Notifikasi' },
+        { id: 'review-log', icon: '🔍', label: 'Review Log', shortLabel: 'Review', badge: revisionCount.value + reviewCount.value },
+        { id: 'persetujuan-izin', icon: '📝', label: 'Persetujuan Izin', shortLabel: 'Izin', badge: pendingLeaves.value.length },
+        { id: 'jadwal-magang', icon: '🗓️', label: 'Jadwal & Laporan', shortLabel: 'Jadwal' },
+        { id: 'penilaian-kinerja', icon: '⭐', label: 'Penilaian', shortLabel: 'Nilai' },
+        { id: 'kelola-dokumen', icon: '📂', label: 'Dokumen & SOP', shortLabel: 'SOP' },
+        { id: 'panduan-harian', icon: '📝', label: 'Panduan', shortLabel: 'Panduan' },
+        { id: 'kirim-notifikasi', icon: '📨', label: 'Notifikasi', shortLabel: 'Notif' },
       ],
 )
 
@@ -96,12 +97,12 @@ async function doLogout() {
         </div>
       </div>
 
-      <!-- Tier 2: Instant View-Switcher Navigation Sub-Bar -->
+      <!-- Tier 2: Instant View-Switcher Navigation Sub-Bar (wraps cleanly on mobile so all tabs stay visible) -->
       <div class="header-subbar border-t border-[#EAE0D5] bg-[#F6EFE7]/90">
         <nav
           aria-label="Navigasi Dashboard"
           role="tablist"
-          class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap"
+          class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap md:flex-nowrap items-center gap-1 sm:gap-1.5 md:overflow-x-auto no-scrollbar"
         >
           <button
             v-for="tab in tabs"
@@ -109,15 +110,16 @@ async function doLogout() {
             type="button"
             role="tab"
             :aria-selected="activeTabId === tab.id"
-            class="header-tab"
+            class="header-tab !px-2.5 sm:!px-3 !py-1 sm:!py-1.5 !text-[11px] sm:!text-xs"
             :class="{ 'header-tab--active': activeTabId === tab.id }"
             @click="selectTab(tab.id)"
           >
             <span aria-hidden="true">{{ tab.icon }}</span>
-            <span>{{ tab.label }}</span>
+            <span class="sm:hidden">{{ tab.shortLabel }}</span>
+            <span class="hidden sm:inline">{{ tab.label }}</span>
             <span
               v-if="tab.badge && tab.badge > 0"
-              class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black leading-none"
+              class="inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full text-[9.5px] font-black leading-none"
               :class="activeTabId === tab.id ? 'bg-[#FAF7F2] text-[#1E1B18]' : 'bg-[#1E1B18] text-[#FAF7F2]'"
             >
               {{ tab.badge }}

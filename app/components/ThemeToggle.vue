@@ -22,6 +22,6 @@ const { isDark, toggleTheme } = useTheme()
         <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" />
       </svg>
     </span>
-    <span v-if="!compact" class="hidden sm:inline text-xs font-bold">{{ isDark ? 'Terang' : 'Malam' }}</span>
+    <span v-if="!compact" class="text-[11px] font-bold leading-none">{{ isDark ? 'Terang' : 'Malam' }}</span>
   </button>
 </template>

@@ -12,7 +12,7 @@
   --color-line: #DFD1C2;
   --color-line-soft: #EAE0D5;
   --color-accent: #8A6F57;
-  --font-round: 'Trebuchet MS', ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-round: 'Nunito', 'Trebuchet MS', ui-rounded, system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -65,6 +65,7 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  font-family: var(--font-round);
 }
 
 body {
@@ -76,6 +77,13 @@ body {
   font-family: var(--font-round);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 html.dark body {
@@ -626,6 +634,19 @@ html.dark .header-tab--active {
 html.dark .header-tab--active:hover {
   background: #FAF7F2;
   color: #1E1B18;
+}
+
+.mobile-bottom-nav {
+  background-color: rgba(250, 247, 242, 0.96);
+  border-top: 1px solid #DFD1C2;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -6px 20px rgba(42, 38, 35, 0.06);
+}
+
+html.dark .mobile-bottom-nav {
+  background-color: rgba(30, 26, 23, 0.96);
+  border-top-color: #3E352D;
+  box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.35);
 }
 
 .btn:focus-visible,

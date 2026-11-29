@@ -33,6 +33,12 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#EDE3D8' },
       ],
       link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap',
+        },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
         { rel: 'shortcut icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
         { rel: 'apple-touch-icon', href: '/favicon.svg?v=2' },
