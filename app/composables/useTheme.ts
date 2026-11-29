@@ -1,6 +1,6 @@
 export type ThemeMode = 'light' | 'dark'
 
-const THEME_STORAGE_KEY = 'rekapin:theme:v1'
+const THEME_STORAGE_KEY = 'rekapin:theme:v2'
 
 export function useTheme() {
   const theme = useState<ThemeMode>('rekapin-theme', () => 'light')
@@ -23,8 +23,8 @@ export function useTheme() {
         applyTheme(saved)
         return
       }
-      const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches
-      applyTheme(prefersDark ? 'dark' : 'light')
+      // Default to Light Mode regardless of OS dark-mode preference
+      applyTheme('light')
     } catch {
       applyTheme('light')
     }
